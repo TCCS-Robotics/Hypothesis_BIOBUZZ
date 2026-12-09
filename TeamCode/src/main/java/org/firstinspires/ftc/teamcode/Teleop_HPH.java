@@ -29,13 +29,13 @@ public class Teleop_HPH extends OpMode {
     // These variables live OUTSIDE loop() so their values survive each loop.
 
     // START OF Velocity Toggling and Adjustment Variables
-    private static final double RPM_STEP = 100.0; // RPM changed per D-pad press
+    private static final double RPM_STEP = 50.0; // RPM changed per D-pad press
     private static final double MAX_RPM = 6000.0; // Adjustable upper safety limit
     private static final double READY_TOLERANCE = 0.05; // Within 5% of target
 
     // These values must persist between loop() calls; local loop variables reset
     // on every iteration and would not remember the selected speed or ON/OFF state.
-    private double targetRPM = 0.0; //Starting Target RPM
+    private double targetRPM = 2300.0; //Starting Target RPM
 
     // Remember the PREVIOUS button state to detect a NEW press (rising edge).
     private boolean previousUp = false; //Checks to see if D Pad UP Button is still held or was released and then pressed again
@@ -94,13 +94,21 @@ public class Teleop_HPH extends OpMode {
 /////////////////////////////////   INTAKE   /////////////////////////////////////////////
         if (gamepad2.right_trigger > 0 && gamepad1.left_trigger == 0) {
             robot.intake.setPower(1);
+            robot.intakeRight.setPower(1);
+            robot.intakeLeft.setPower(1);
+
         }
         else if (gamepad2.left_trigger > 0 && gamepad1.right_trigger == 0) {
             robot.intake.setPower(-1);
+            robot.intakeRight.setPower(1);
+            robot.intakeLeft.setPower(1);
         }
         else {
             robot.intake.setPower(0);
+            robot.intakeRight.setPower(0);
+            robot.intakeLeft.setPower(0);
         }
+        //Gecko Wheels
         if (gamepad2.x & !gamepad2.y){
             robot.GeckoWheels.setPower(.75);
         }
@@ -111,12 +119,13 @@ public class Teleop_HPH extends OpMode {
             robot.GeckoWheels.setPower(0);
         }
 
+
 /////////////////////////////////////////////////////////////////////////////////////
 //////////////////             Turret & Slider                      /////////////////////
 ///////////////////////////////////////////////////////////////////////////////////
         // Alliance was chosen during INIT and stays locked throughout TeleOp.
 
-        // Hold left bumper to access aim-mode selection without changing arm position.
+       //Hold left bumper to access aim-mode selection without changing arm position.
         if (gamepad2.left_bumper && gamepad2.x) {
             aimMode = AprilTagTargeting_Turret.AimMode.CLUSTER_CENTER;
         }
@@ -130,6 +139,8 @@ public class Teleop_HPH extends OpMode {
         double turretPower = gamepad2.right_bumper && aim.valid ? aim.motorPower : 0.0;
         robot.turret.setPower(turretPower);
 
+
+
         //Kicker:
         if (gamepad1.bWasPressed()){
             robot.kicker.setPosition(kicker_Up);
@@ -139,12 +150,6 @@ public class Teleop_HPH extends OpMode {
         }
 
 
-        if (gamepad2.left_stick_button){
-            robot.turret.setPower(0.75);
-        }
-        else{
-            robot.turret.setPower(0);
-        }
 
 
 /////////////////////////////////////////////////////////////////////////////////////

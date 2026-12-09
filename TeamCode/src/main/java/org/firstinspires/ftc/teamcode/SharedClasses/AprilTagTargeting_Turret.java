@@ -12,7 +12,7 @@ public class AprilTagTargeting_Turret {
 
     public static double KP = 0.015;
     public static double MIN_POWER = 0.08;
-    public static double MAX_POWER = 0.25;
+    public static double MAX_POWER = 0.15;
     public static double TOLERANCE_DEG = 1.5;
     public static double AIM_DIRECTION = 1.0; // Flip sign if turret moves away from target.
     public static long MAX_AGE_MS = 500;

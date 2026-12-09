@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.teamcode.SharedClasses.RobotHardware;
 
 @Autonomous(name = "Auto with Functions", group = "JH")
-public class Auto extends LinearOpMode {
+public class Autoshoot extends LinearOpMode {
     private final RobotHardware robot = new RobotHardware();
 
 
@@ -34,7 +34,31 @@ public class Auto extends LinearOpMode {
         //    RIGHT,
         //    CLOCKWISE,
         //    COUNTERCLOCKWISE,
-        Drive(directions.CLOCKWISE,19,.5);
+        // Spin up flywheel
+        robot.flywheel.setVelocity(1096);
+
+        sleep(2000);
+
+        // Feed game pieces
+        robot.intake.setPower(-1.0);
+        sleep(1000);
+        robot.GeckoWheels.setPower(1.0);
+
+
+        sleep(1500);
+
+        robot.intake.setPower(0);
+        robot.GeckoWheels.setPower(0);
+
+        // Stop flywheel
+        robot.flywheel.setPower(0);
+
+        sleep(300);
+
+        Drive(directions.FORWARD,4,.5);
+
+
+
 
 
 

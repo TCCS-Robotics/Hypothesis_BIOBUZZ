@@ -51,8 +51,8 @@ public class RobotHardware {
     public static final double Pollen_Size = 0.27;
 
     //Position for Servos for Kicker
-    public static final double kicker_Down = 0.5;
-    public static final double kicker_Up = 0.05;
+    public static final double kicker_Down = 0.65;
+    public static final double kicker_Up = 0.2;
 
 
     //////////////////////////    INITIALIZE ALL HARDWARE    /////////////////////////////
@@ -125,8 +125,8 @@ public class RobotHardware {
         //////////////////////////    Intake Configurations   /////////////////////////////
         intake.setDirection(DcMotorSimple.Direction.FORWARD);
 
-        intakeLeft.setDirection(DcMotorSimple.Direction.FORWARD);
-        intakeRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        intakeLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        intakeRight.setDirection(DcMotorSimple.Direction.FORWARD);
 
         //initialize power for motor and servos
         intake.setPower(0);
@@ -147,7 +147,7 @@ public class RobotHardware {
 
 
         //////////////////////////    Turret Configurations   /////////////////////////////
-        turret.setDirection(DcMotorSimple.Direction.FORWARD);
+        turret.setDirection(DcMotorSimple.Direction.REVERSE);
 
         //initialize power for motor and servos
         turret.setPower(0);
